@@ -1,0 +1,613 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Invitación Primera Comunión - Olguer Alejandro</title>
+    <!-- Fuentes elegantes de Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;700&family=Montserrat:wght@300;400;500;600&family=Great+Vibes&display=swap" rel="stylesheet">
+    
+    <style>
+        /* --- ESTILOS GENERALES Y NUEVA PALETA --- */
+        :root {
+            --oro-viejo: #8a6f27;
+            --dorado-medio: #a38233;
+            --dorado-brillante: #d4af37;
+            --blanco-puro: #ffffff;
+            --texto-oscuro: #2b261d;
+            --fondo-beige: #f4efe2; /* Tono beige elegante */
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: 'Montserrat', sans-serif;
+            background-color: var(--fondo-beige);
+            color: var(--texto-oscuro);
+            min-height: 100vh;
+            overflow-x: hidden;
+        }
+
+        /* --- INTERFAZ DEL SOBRE HIPERREALISTA --- */
+        #pantalla-sobre {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            z-index: 1000;
+            transition: opacity 1s ease, transform 1s ease;
+            background-color: var(--fondo-beige);
+        }
+
+        .contenedor-sobre {
+            text-align: center;
+            cursor: pointer;
+            padding: 20px;
+            width: 100%;
+            max-width: 550px;
+        }
+
+        .sobre {
+            width: 440px;
+            height: 280px;
+            background: linear-gradient(to bottom, #ffffff 0%, #fcfdfa 100%);
+            margin: 30px auto;
+            border-radius: 4px;
+            position: relative;
+            box-shadow: 
+                0 30px 60px rgba(138, 111, 39, 0.12), 
+                inset 0 -8px 16px rgba(0, 0, 0, 0.02),
+                0 0 0 1px rgba(138, 111, 39, 0.15);
+            transition: transform 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275), box-shadow 0.5s ease;
+            overflow: hidden;
+        }
+
+        .sobre::before {
+            content: "";
+            position: absolute;
+            top: 0; left: 0; width: 0; height: 0;
+            border-style: solid;
+            border-width: 140px 220px 0 220px;
+            border-color: #f5f7f2 transparent transparent transparent;
+            filter: drop-shadow(0 4px 5px rgba(0,0,0,0.05));
+            z-index: 3;
+        }
+
+        .sobre::after {
+            content: "";
+            position: absolute;
+            bottom: 0; left: 0; width: 0; height: 0;
+            border-style: solid;
+            border-width: 0 220px 150px 220px;
+            border-color: transparent transparent #fafbfa transparent;
+            filter: drop-shadow(0 -2px 5px rgba(0,0,0,0.03));
+            z-index: 2;
+        }
+
+        @media (max-width: 480px) {
+            .sobre { width: 320px; height: 204px; }
+            .sobre::before { border-width: 102px 160px 0 160px; }
+            .sobre::after { border-width: 0 160px 110px 160px; }
+        }
+
+        .sobre:hover {
+            transform: scale(1.04) translateY(-5px);
+            box-shadow: 0 40px 80px rgba(138, 111, 39, 0.22);
+        }
+
+        .sello-dorado {
+            position: absolute;
+            top: 48%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            width: 80px;
+            height: 80px;
+            background: radial-gradient(circle, #eec751 0%, #b89235 70%, #86651d 100%);
+            border-radius: 50%;
+            z-index: 4;
+            box-shadow: 
+                0 6px 14px rgba(0,0,0,0.25), 
+                inset 0 2px 4px rgba(255,255,255,0.4),
+                inset 0 -3px 6px rgba(0,0,0,0.2);
+            border: 2px solid rgba(138, 111, 39, 0.4);
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            color: #fff;
+            font-family: 'Cinzel', serif;
+            font-weight: bold;
+            text-shadow: 1px 1px 3px rgba(0,0,0,0.4);
+        }
+
+        .sello-dorado span { font-size: 24px; line-height: 1; margin-bottom: -2px; }
+
+        .sobre-texto {
+            font-family: 'Cinzel', serif;
+            color: var(--oro-viejo);
+            letter-spacing: 3px;
+            font-size: 1.05rem;
+            margin-top: 15px;
+            font-weight: 600;
+        }
+
+        .ocultar-sobre {
+            opacity: 0;
+            transform: translateY(-100vh);
+            pointer-events: none;
+        }
+
+        /* --- CUADROS DE TEXTO CON COBERTURA TOTAL DE LA IMAGEN (SIN SEGMENTAR) --- */
+        .segmento {
+            margin-bottom: 45px;
+            padding: 60px 50px;
+            position: relative;
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.12);
+            border-radius: 8px;
+            
+            /* Ajuste de fondo para que cubra todo el espacio sin segmentarse */
+            background-image: url('marco-texto.jpg');
+            background-size: 100% 100%; /* Obliga a la imagen a estirarse y cubrir el área exacta del bloque */
+            background-position: center;
+            background-repeat: no-repeat;
+            
+            text-shadow: 0.5px 0.5px 1px rgba(255, 255, 255, 0.6); /* Suave relieve para legibilidad */
+        }
+
+        @media (max-width: 480px) {
+            .segmento {
+                padding: 45px 25px;
+                background-size: 100% 100%;
+            }
+        }
+
+        /* --- DETALLES SACRAMENTALES --- */
+        .simbolo-sacramento {
+            margin-bottom: 25px;
+            position: relative;
+            display: inline-block;
+        }
+
+        .hostia {
+            width: 55px;
+            height: 55px;
+            background-color: var(--blanco-puro);
+            border: 2px solid var(--oro-viejo);
+            border-radius: 50%;
+            margin: 0 auto -12px auto;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-family: 'Cinzel', serif;
+            font-size: 14px;
+            font-weight: bold;
+            color: var(--oro-viejo);
+            box-shadow: 0 0 25px rgba(212, 175, 55, 0.35);
+            position: relative;
+            z-index: 2;
+        }
+
+        .caliz {
+            width: 42px;
+            height: 50px;
+            background: linear-gradient(135deg, var(--dorado-brillante), var(--oro-viejo));
+            margin: 0 auto;
+            clip-path: polygon(0% 0%, 100% 0%, 80% 45%, 55% 45%, 55% 85%, 75% 85%, 85% 100%, 15% 100%, 25% 85%, 45% 85%, 45% 45%, 20% 45%);
+            position: relative;
+            z-index: 1;
+        }
+
+        .destellos {
+            font-size: 1.1rem;
+            color: var(--dorado-medio);
+            display: block;
+            margin-bottom: 15px;
+            letter-spacing: 8px;
+            text-align: center;
+            opacity: 0.8;
+        }
+
+        h2.subtitulo {
+            font-family: 'Cinzel', serif;
+            font-size: 1.25rem;
+            color: var(--oro-viejo);
+            letter-spacing: 4px;
+            margin-bottom: 5px;
+            text-transform: uppercase;
+            text-align: center;
+        }
+
+        h1.nombre {
+            font-family: 'Great Vibes', cursive;
+            font-size: 4.5rem;
+            color: var(--oro-viejo);
+            margin: 10px 0;
+            font-weight: normal;
+            text-align: center;
+        }
+
+        /* --- MARCO DE FOTO REDONDO Y DECORADO --- */
+        .foto-decorada-wrapper {
+            position: relative;
+            width: 250px;
+            height: 250px;
+            margin: 30px auto;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .foto-decorada-wrapper::before {
+            content: "✧  ✦  ✧";
+            font-size: 14px;
+            color: var(--dorado-brillante);
+            position: absolute;
+            top: -22px;
+            letter-spacing: 6px;
+            font-weight: 300;
+        }
+
+        .foto-decorada-wrapper::after {
+            content: "🕊";
+            font-size: 18px;
+            color: var(--dorado-medio);
+            position: absolute;
+            bottom: -25px;
+            opacity: 0.8;
+        }
+
+        .foto-container-redondo {
+            width: 100%;
+            height: 100%;
+            border-radius: 50%;
+            overflow: hidden;
+            position: relative;
+            z-index: 2;
+            border: 6px solid var(--blanco-puro);
+            box-shadow: 
+                0 0 0 2px var(--dorado-medio), 
+                0 0 0 5px var(--blanco-puro), 
+                0 0 0 7px var(--dorado-brillante),
+                0 15px 30px rgba(138, 111, 39, 0.25);
+        }
+
+        .foto-container-redondo img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .frase-comunion {
+            font-style: italic;
+            font-size: 1.05rem;
+            color: #443e33;
+            max-width: 90%;
+            margin: 25px auto 0 auto;
+            line-height: 1.8;
+            text-align: center;
+        }
+
+        .linea-sacramental {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 30px auto;
+            color: var(--oro-viejo);
+            font-size: 1.1rem;
+        }
+
+        .linea-sacramental::before, .linea-sacramental::after {
+            content: "";
+            flex: 1;
+            height: 1px;
+            background: linear-gradient(to right, transparent, rgba(138, 111, 39, 0.4));
+            margin: 0 20px;
+            max-width: 150px;
+        }
+        .linea-sacramental::after { background: linear-gradient(to left, transparent, rgba(138, 111, 39, 0.4)); }
+
+        /* --- LOGÍSTICA --- */
+        .bloque-informacion {
+            text-align: center;
+            margin: 15px 0;
+        }
+        
+        .bloque-informacion h3 {
+            font-family: 'Cinzel', serif;
+            font-size: 0.95rem;
+            color: var(--oro-viejo);
+            letter-spacing: 2px;
+            margin-bottom: 6px;
+            text-transform: uppercase;
+        }
+        
+        .bloque-informacion p {
+            font-size: 1.15rem;
+            font-weight: 500;
+            color: var(--texto-oscuro);
+        }
+
+        .detalles-evento {
+            margin-top: 15px;
+            text-align: center;
+        }
+
+        .detalle-item {
+            margin: 25px 0;
+            font-size: 1.15rem;
+        }
+        
+        .detalle-item strong {
+            font-family: 'Cinzel', serif;
+            color: var(--oro-viejo);
+            display: block;
+            font-size: 0.95rem;
+            letter-spacing: 2.5px;
+            margin-bottom: 6px;
+            text-transform: uppercase;
+        }
+
+        /* --- CUENTA REGRESIVA --- */
+        .contador-titulo {
+            font-family: 'Cinzel', serif;
+            font-size: 0.95rem;
+            color: var(--oro-viejo);
+            letter-spacing: 3px;
+            text-transform: uppercase;
+            text-align: center;
+            margin-bottom: 20px;
+        }
+
+        .contador-grid {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+            margin: 20px 0 40px 0;
+        }
+
+        .tiempo-box {
+            background-color: var(--blanco-puro);
+            border: 1px solid rgba(138, 111, 39, 0.25);
+            border-radius: 2px;
+            min-width: 75px;
+            padding: 15px 5px;
+            text-align: center;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.02);
+        }
+
+        .tiempo-numero {
+            font-family: 'Cinzel', serif;
+            font-size: 1.8rem;
+            color: var(--oro-viejo);
+            font-weight: 700;
+            display: block;
+        }
+
+        .tiempo-etiqueta {
+            font-size: 0.7rem;
+            text-transform: uppercase;
+            letter-spacing: 1.5px;
+            color: #555;
+            font-weight: 500;
+        }
+
+        .bloque-botones {
+            text-align: center;
+            margin-top: 25px;
+        }
+
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            text-decoration: none;
+            padding: 14px 30px;
+            margin: 10px auto;
+            border-radius: 2px;
+            font-size: 0.9rem;
+            font-weight: 600;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            transition: all 0.3s ease;
+            width: 90%;
+            max-width: 320px;
+        }
+
+        .btn-dorado {
+            background-color: var(--oro-viejo);
+            color: var(--blanco-puro);
+            border: 1px solid var(--oro-viejo);
+            box-shadow: 0 4px 12px rgba(138, 111, 39, 0.15);
+        }
+
+        .btn-dorado:hover {
+            background-color: transparent;
+            color: var(--oro-viejo);
+            box-shadow: 0 6px 20px rgba(138, 111, 39, 0.25);
+        }
+
+        .btn-line {
+            background-color: transparent;
+            color: var(--texto-oscuro);
+            border: 1px solid rgba(138, 111, 39, 0.6);
+        }
+
+        .btn-line:hover {
+            background-color: rgba(138, 111, 39, 0.04);
+            box-shadow: 0 6px 20px rgba(138, 111, 39, 0.08);
+        }
+
+        .pie-pagina {
+            font-family: 'Cinzel', serif;
+            font-size: 0.9rem;
+            color: var(--oro-viejo);
+            margin-top: 35px;
+            letter-spacing: 3px;
+            text-align: center;
+        }
+        
+        #contenido-invitacion {
+            max-width: 680px;
+            margin: 0 auto;
+            padding: 40px 20px;
+            min-height: 100vh;
+            display: none;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- 1. PÁGINA DEL SOBRE (VISTA INICIAL HIPERREALISTA) -->
+    <div id="pantalla-sobre" onclick="abrirInvitacion()">
+        <div class="contenedor-sobre">
+            <p class="sobre-texto" style="margin-bottom: 25px;">Tienes una invitación especial</p>
+            <div class="sobre">
+                <div class="sello-dorado"><span>†</span>JHS</div>
+            </div>
+            <p class="sobre-texto">HAZ CLIC PARA ABRIR EL SOBRE</p>
+        </div>
+    </div>
+
+    <!-- 2. CONTENIDO PRINCIPAL DE LA INVITACIÓN -->
+    <div id="contenido-invitacion">
+        
+        <!-- ================= PARTE 1: BIENVENIDA SAGRADA Y FOTO DECORADA ================= -->
+        <div class="segmento">
+            <div style="text-align: center;">
+                <span class="destellos">⚜  ✠  ⚜</span>
+                <div class="simbolo-sacramento">
+                    <div class="hostia">JHS</div>
+                    <div class="caliz"></div>
+                </div>
+            </div>
+            
+            <h2 class="subtitulo">Solemne Sacramento de la</h2>
+            <h1 class="nombre">Primera Comunión</h1>
+
+            <div class="foto-decorada-wrapper">
+                <div class="foto-container-redondo">
+                    <img src="WhatsApp Image 2026-06-22 at 17.37.43.jpeg" alt="Olguer Alejandro">
+                </div>
+            </div>
+
+            <div class="bloque-informacion">
+                <p style="font-size: 2.3rem; color: var(--oro-viejo); font-family: 'Cinzel', serif; font-weight: 600; letter-spacing: 2px;">Olguer Alejandro</p>
+            </div>
+
+            <p class="frase-comunion">
+                "Señor, haz de mi corazón un jardín de fe, donde tu gracia florezca y tu luz guíe siempre mis pasos en este hermoso día de mi Primera Comunión. Recibir tu cuerpo y tu sangre es la alegría más grande de mi vida."
+            </p>
+        </div>
+
+        <!-- ================= PARTE 2: PADRES Y LOGÍSTICA ================= -->
+        <div class="segmento">
+            <div class="bloque-informacion">
+                <h3>Con la bendición amorosa de mis Padres:</h3>
+                <p>Olguer Lamiña y Patricia Gunsha</p>
+            </div>
+
+            <div class="linea-sacramental"> 🌾 </div>
+
+            <div class="detalles-evento">
+                <div class="detalle-item">
+                    <strong>Fecha Elegida</strong>
+                    Sábado 27 de Junio de 2026
+                </div>
+                <div class="detalle-item">
+                    <strong>Hora de la Eucaristía</strong>
+                    19:00 PM (Solemne Recepción)
+                </div>
+                <div class="detalle-item">
+                    <strong>Altar Sagrado</strong>
+                    Iglesia barrio San Francisco de Pisin
+                </div>
+            </div>
+        </div>
+
+        <!-- ================= PARTE 3: CONTADOR DE TIEMPO Y ASISTENCIA ================= -->
+        <div class="segmento">
+            <p class="contador-titulo">Acompaña mi encuentro con Jesús en:</p>
+            
+            <div class="contador-grid">
+                <div class="tiempo-box">
+                    <span class="tiempo-numero" id="dias">00</span>
+                    <span class="tiempo-etiqueta">Días</span>
+                </div>
+                <div class="tiempo-box">
+                    <span class="tiempo-numero" id="horas">00</span>
+                    <span class="tiempo-etiqueta">Horas</span>
+                </div>
+                <div class="tiempo-box">
+                    <span class="tiempo-numero" id="minutos">00</span>
+                    <span class="tiempo-etiqueta">Minutos</span>
+                </div>
+                <div class="tiempo-box">
+                    <span class="tiempo-numero" id="segundos">00</span>
+                    <span class="tiempo-etiqueta">Segundos</span>
+                </div>
+            </div>
+
+            <div class="bloque-botones">
+                <a href="https://share.google/Mw2rGyPhQvpcL0p71" target="_blank" class="btn btn-dorado">
+                    📍 Guiar con Google Maps
+                </a>
+                
+                <a href="https://wa.me/593997276233?text=Hola,%20confirmo%20mi%20asistencia%20al%20Sacramento%20de%20la%20Primera%20Comunión%20de%20Olguer%20Alejandro." target="_blank" class="btn btn-line">
+                    💬 Confirmar Asistencia por WhatsApp
+                </a>
+            </div>
+
+            <p class="pie-pagina">✦ ¡Tu presencia es nuestro mejor regalo de bendición! ✦</p>
+        </div>
+
+    </div>
+
+    <!-- 3. FUNCIONALIDAD EN JAVASCRIPT -->
+    <script>
+        function abrirInvitacion() {
+            const sobre = document.getElementById('pantalla-sobre');
+            const invitacion = document.getElementById('contenido-invitacion');
+            
+            sobre.classList.add('ocultar-sobre');
+            invitacion.style.display = 'block';
+            window.scrollTo({top: 0, behavior: 'smooth'});
+        }
+
+        const fechaEvento = new Date('June 27, 2026 19:00:00').getTime();
+
+        const cuentaRegresiva = setInterval(function() {
+            const ahora = new Date().getTime();
+            const distancia = fechaEvento - ahora;
+
+            const dias = Math.floor(distancia / (1000 * 60 * 60 * 24));
+            const horas = Math.floor((distancia % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+            const minutes = Math.floor((distancia % (1000 * 60 * 60)) / (1000 * 60));
+            const segundos = Math.floor((distancia % (1000 * 60)) / 1000);
+
+            document.getElementById('dias').innerText = dias < 10 ? '0' + dias : dias;
+            document.getElementById('horas').innerText = horas < 10 ? '0' + horas : horas;
+            document.getElementById('minutos').innerText = minutes < 10 ? '0' + minutes : minutes;
+            document.getElementById('segundos').innerText = segundos < 10 ? '0' + segundos : segundos;
+
+            if (distancia < 0) {
+                clearInterval(cuentaRegresiva);
+                document.getElementById('dias').innerText = '00';
+                document.getElementById('horas').innerText = '00';
+                document.getElementById('minutos').innerText = '00';
+                document.getElementById('segundos').innerText = '00';
+                document.querySelector('.contador-titulo').innerText = "¡El Sacramento ha comenzado!";
+            }
+        }, 1000);
+    </script>
+</body>
+</html>
